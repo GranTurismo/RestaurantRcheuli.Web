@@ -5,12 +5,12 @@ This is a small static prototype of a landing page + online order UI for Khachap
 Features
 - Modern responsive landing page built with Tailwind CSS (CDN)
 - Menu with Add-to-cart, quantity controls and cart persisted to localStorage
-- Order simulation via prompts (placeholder for real checkout integration)
+- Order simulation via a lightweight in-page modal (placeholder for real checkout integration)
 - Accessible, responsive layout with a focus on good UX
 
 Quick preview
 1. Open `index.html` in a browser (double-click) or use Live Server (VS Code extension) to preview with auto-reload.
-2. The site uses the Tailwind CDN for styles (no build required). The cart is persisted to localStorage; orders are simulated via prompt/alert in this prototype.
+2. The site uses the Tailwind CDN for styles (no build required). The cart is persisted to localStorage; orders are simulated via a lightweight in-page modal in this prototype.
 
 Production / Next steps
 - Replace the Tailwind CDN with a proper build (tailwindcss via npm + postcss) for performance, purging unused CSS, and better customization.

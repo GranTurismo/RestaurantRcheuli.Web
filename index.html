@@ -7,20 +7,123 @@
     <meta name="description" content="Khachapuri house "Rcheuli" — Georgian khachapuri, takeaway & dine-in. Open daily from 10:00 AM. Order online or visit us at 156 Omar Khizanishvili St, Tbilisi." />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
+    <!-- Fonts & Tailwind Play CDN -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
     <!-- Tailwind Play CDN for quick dev (good for prototypes). Replace with an npm build for production. -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
-        theme: { extend: { colors: { primary: '#0A7029', accent: '#F59E0B' } } }
+        theme: {
+          extend: {
+            colors: { primary: '#0A7029', accent: '#F59E0B' },
+            fontFamily: { display: ['"Playfair Display"','serif'], sans: ['Inter','sans-serif'] },
+            keyframes: {
+              float: { '0%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-6px)' }, '100%': { transform: 'translateY(0)' } },
+              fadeUp: { '0%': { opacity: '0', transform: 'translateY(12px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } }
+            },
+            animation: { float: 'float 4s ease-in-out infinite', 'fade-up': 'fadeUp 600ms ease both' }
+          }
+        }
       }
     </script>
 
     <style>
       /* Small helper for the blurred glass */
-      .glass { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+      .glass { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+      /* Small custom tweaks for extra flair */
+      body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; transition: background 420ms ease; }
+      h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+      /* Luxurious page background */
+      .lux-bg {
+        background-color: #fffbf6;
+        background-image:
+          radial-gradient(600px 300px at 8% 12%, rgba(10,112,41,0.06) 0%, transparent 28%),
+          radial-gradient(420px 200px at 92% 80%, rgba(245,158,11,0.05) 0%, transparent 22%),
+          linear-gradient(180deg, #ffffff 0%, #fbfbf7 40%, #f3f4f6 100%);
+        background-attachment: fixed;
+        background-size: cover;
+        color-scheme: light;
+      }
+
+      /* Decorative SVG overlay */
+      .lux-bg-decor { position: fixed; top: -80px; right: -100px; width: 520px; height: 520px; transform: rotate(12deg); opacity: .9; mix-blend-mode: screen; z-index: 0; pointer-events: none; }
+
+      /* Ensure page content sits above decoration */
+      main { position: relative; z-index: 10; }
+
+      /* Header polish */
+      header { border-bottom: 1px solid rgba(245,158,11,0.06); }
+
+      /* Fancy buttons */
+      .btn-fancy { transition: transform .18s ease, box-shadow .18s ease; box-shadow: 0 8px 20px rgba(10,112,41,0.08); }
+      .btn-fancy:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(10,112,41,0.12); }
+
+      /* Wave separator */
+      .wave svg { display: block; width: 100%; height: 68px; }
+
+      /* Reveal helper (initially hidden) */
+      .reveal { opacity: 0; transform: translateY(12px); }
+      .animate-fade-up { animation: fade-up 640ms cubic-bezier(.2,.9,.2,1) both; }
+
+      /* Small hero overlay */
+      .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,112,41,0.06), rgba(255,255,255,0.0)); pointer-events:none; }
+
+      /* Accent pulse for primary CTAs (subtle) */
+      .btn-pulse { box-shadow: 0 6px 24px rgba(245,158,11,0.08); }
+
+      /* Fly-to-cart / bump animations */
+      .cart-fly { position: fixed; z-index: 9999; will-change: transform, opacity; pointer-events: none; border-radius: 8px; overflow: hidden; }
+      .cart-bump { animation: cartBump 360ms cubic-bezier(.2,.9,.2,1); }
+      @keyframes cartBump { 0%{ transform: scale(1) } 50%{ transform: scale(1.12) } 100%{ transform: scale(1) } }
+
+      /* New-item highlight */
+      .cart-row { transition: background-color .42s ease, transform .32s ease; }
+      .cart-new { animation: itemAdd 420ms cubic-bezier(.2,.9,.2,1) both; }
+      @keyframes itemAdd { 0% { transform: translateY(-8px) scale(.98); opacity: 0 } 60% { transform: translateY(6px) scale(1.01); opacity: 1 } 100% { transform: translateY(0) scale(1) } }
+      .cart-flash { background: linear-gradient(90deg, rgba(245,158,11,0.12), rgba(255,255,255,0)); }
+
+      /* Also gently bump the mobile/cart totals */
+      .count-bump { animation: countBump 420ms cubic-bezier(.2,.9,.2,1); }
+      @keyframes countBump { 0%{ transform: translateY(0) } 40%{ transform: translateY(-6px) scale(1.04) } 100%{ transform: translateY(0) scale(1) } }
+
+      /* Small fine grain texture for a premium feel */
+      .lux-bg::after { content: ""; position: fixed; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 24px 24px; opacity: .35; pointer-events: none; z-index: 0; mix-blend-mode: overlay; }
+
+      /* Modal styles */
+      .modal-overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(2,6,23,0.45); z-index: 99999; opacity: 0; transition: opacity .28s ease; }
+      .modal-overlay:not(.hidden) { display: flex; opacity: 1; }
+      .modal-overlay.closing { opacity: 0; }
+      .modal-dialog { width: 100%; max-width: 520px; background: #fff; border-radius: 12px; padding: 1.25rem; box-shadow: 0 20px 50px rgba(2,6,23,0.18); transform-origin: center; }
+      .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 1rem; }
+      .modal-input { width: 100%; padding: .5rem .75rem; border: 1px solid #e6e7eb; border-radius: 8px; }
+      .modal-dialog:focus { outline: none; }
+
+      /* Entrance/exit animations */
+      .modal-dialog { transform: translateY(8px) scale(.98); opacity: 0; transition: transform .28s cubic-bezier(.2,.9,.2,1), opacity .28s ease; }
+      .modal-overlay:not(.hidden) .modal-dialog { transform: translateY(0) scale(1); opacity: 1; }
+      .modal-overlay.closing .modal-dialog { transform: translateY(8px) scale(.98); opacity: 0; }
+
+      @keyframes dialogIn { 0% { transform: translateY(12px) scale(.98); opacity: 0 } 100% { transform: translateY(0) scale(1); opacity: 1 } }
+      .modal-overlay:not(.hidden) .modal-dialog { animation: dialogIn .32s cubic-bezier(.2,.9,.2,1) both; }
+
+      /* small accessible focus ring for buttons */
+      button:focus { outline: 3px solid rgba(10,112,41,0.12); outline-offset: 2px; }
+
+      /* small utility to hide */
+      .hidden { display: none !important; }
+
     </style>
   </head>
-  <body class="antialiased text-slate-800 bg-gradient-to-b from-white via-slate-50 to-slate-100 min-h-screen">
+  <body class="antialiased text-slate-800 min-h-screen lux-bg">
+
+    <div class="lux-bg-decor pointer-events-none" aria-hidden="true">
+      <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" width="600" height="600"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#F59E0B" stop-opacity="0.12"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0.02"/></linearGradient></defs><g fill="url(#g1)" opacity="0.18"><circle cx="80" cy="80" r="120"/><circle cx="560" cy="100" r="90"/><circle cx="480" cy="520" r="140"/></g></svg>
+    </div>
 
     <a class="sr-only focus:not-sr-only focus:z-50 focus:absolute focus:top-4 focus:left-4 bg-white px-3 py-2 rounded-md shadow-sm" href="#main">Skip to content</a>
 
@@ -47,7 +150,7 @@
           </nav>
 
           <div class="md:hidden">
-            <button id="menuToggle" aria-expanded="false" class="p-2 rounded-md hover:bg-slate-100">
+            <button id="menuToggle" aria-expanded="false" aria-label="Toggle navigation" class="p-2 rounded-md hover:bg-slate-100">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="text-slate-700"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
             </button>
           </div>
@@ -59,14 +162,14 @@
     <section id="hero" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
 
-        <div>
+        <div class="reveal">
           <div class="inline-flex items-center gap-2 text-sm bg-amber-100 text-amber-800 px-3 py-1 rounded-full font-medium">Currently closed • Opens at 10:00 AM daily</div>
 
-          <h1 class="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight">Warm, handmade Georgian Khachapuri — served with love</h1>
+          <h1 class="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight">Warm, handmade Georgian Khachapuri — <span class="text-amber-600">served with love</span></h1>
           <p class="mt-4 text-lg text-slate-600">Comfortable, clean, and easy to find — Rcheuli serves authentic Adjarian and Imeretian khachapuri with fast takeaway and cosy dine-in seating.</p>
 
           <div class="mt-6 flex flex-wrap gap-3">
-            <a href="#menu" class="inline-flex items-center gap-2 px-5 py-3 bg-primary text-white rounded-md shadow hover:bg-emerald-600">View Menu</a>
+            <a href="#menu" class="inline-flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-primary to-emerald-600 text-white rounded-md shadow btn-fancy btn-pulse">View Menu</a>
             <button id="orderNowHero" class="inline-flex items-center gap-2 px-5 py-3 border border-slate-200 rounded-md hover:bg-slate-50">Call to Order: <span class="ml-2 font-mono text-sm">+995 591 09 09 21</span></button>
           </div>
 
@@ -98,15 +201,17 @@
           </div>
         </div>
 
-        <div class="order-card relative">
-          <div class="rounded-2xl overflow-hidden shadow-lg">
-            <img src="images/hero.jpg" alt="Khachapuri" class="w-full h-72 object-cover">
+        <div class="order-card relative reveal">
+          <div class="rounded-2xl overflow-hidden shadow-lg relative">
+            <div class="hero-overlay"></div>
+            <img src="images/hero.jpg" alt="Khachapuri" class="w-full h-72 object-cover animate-float">
             <div class="p-6 bg-white">
+              <div class="inline-flex items-center gap-2 mb-2"><span class="px-2 py-1 rounded-full text-xs bg-amber-50 text-amber-800">⭐ Family recipe</span></div>
               <h3 class="text-xl font-semibold">Order Pickup or Dine-in</h3>
               <p class="text-sm text-slate-500 mt-2">Call ahead to avoid long waits. Or place an online order to pick up fresh khachapuri.</p>
 
               <div class="mt-4 flex gap-3">
-                <a href="#menu" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-md">Order Online</a>
+                <a href="#menu" class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-md btn-fancy">Order Online</a>
                 <a target="_blank" rel="noopener" href="https://facebook.com" class="inline-flex items-center gap-2 px-4 py-2 border rounded-md">See Menu on Facebook</a>
               </div>
 
@@ -115,9 +220,16 @@
         </div>
 
       </div>
-    </section>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- wave separator -->
+      <div class="wave -mt-8">
+        <svg viewBox="0 0 1200 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 C150,100 350,100 600,50 C850,0 1050,0 1200,50 L1200,100 L0,100 Z" fill="#fff"></path></svg>
+      </div>
+
+    </section>  
+
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
       <!-- About -->
       <section id="about" class="py-8 md:py-12">
@@ -180,14 +292,16 @@
                     </div>
 
                     <div class="mt-3 flex items-center gap-3">
-                      <div class="flex items-center gap-1 text-sm">
+                      <div class="flex items-center gap-3 text-sm">
                         <label class="sr-only">QTY</label>
-                        <button class="qty-btn px-2 py-1 border rounded-l">-</button>
-                        <input class="qty-input w-12 text-center border-t border-b" type="number" min="1" value="1" />
-                        <button class="qty-btn px-2 py-1 border rounded-r">+</button>
+                        <div class="qty-control inline-flex items-center bg-slate-50 border rounded-md overflow-hidden text-sm">
+                          <button class="qty-btn w-9 h-9 flex items-center justify-center text-slate-700 hover:bg-slate-100" aria-label="Decrease quantity">−</button>
+                          <input class="qty-input w-14 text-center bg-transparent border-0 focus:outline-none font-semibold" type="number" min="1" value="1" aria-label="Quantity" />
+                          <button class="qty-btn w-9 h-9 flex items-center justify-center text-slate-700 hover:bg-slate-100" aria-label="Increase quantity">＋</button>
+                        </div>
                       </div>
 
-                      <button class="add-to-cart ml-auto px-4 py-2 bg-primary text-white rounded-md">Add</button>
+                      <button class="add-to-cart ml-auto px-4 py-2 bg-primary text-white rounded-md btn-fancy transition active:scale-95">Add</button>
                     </div>
                   </div>
                 </div>
@@ -307,6 +421,39 @@
         <div class="mt-4 flex items-center justify-between">
           <div class="font-medium">Total: <span id="mobileCartTotal">0 ₾</span></div>
           <button id="mobileCheckout" class="px-4 py-2 bg-accent text-white rounded-md">Place Order</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="hidden fixed inset-0 z-60 modal-overlay" aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+        <div class="modal-header">
+          <h3 id="orderModalTitle" class="text-lg font-semibold">Place Order</h3>
+          <button id="orderModalClose" class="text-slate-500">✕</button>
+        </div>
+        <p class="mt-2 text-sm text-slate-600">Enter your name and phone for pickup.</p>
+        <div class="mt-4">
+          <label class="block text-sm text-slate-700">Name</label>
+          <input id="orderName" class="modal-input mt-1" type="text" placeholder="Your name" />
+          <label class="block text-sm text-slate-700 mt-3">Phone</label>
+          <input id="orderPhone" class="modal-input mt-1" type="tel" placeholder="+995 5xx xxx xxx" />
+        </div>
+        <div class="modal-actions">
+          <button id="orderCancel" class="px-4 py-2 rounded-md text-slate-600">Cancel</button>
+          <button id="orderConfirm" class="px-4 py-2 rounded-md bg-primary text-white">Confirm Order</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-60 modal-overlay" aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <h3 id="confirmModalTitle" class="text-lg font-semibold">Confirm</h3>
+        <p id="confirmModalMessage" class="mt-2 text-sm text-slate-600">Are you sure?</p>
+        <div class="modal-actions">
+          <button id="confirmCancel" class="px-4 py-2 rounded-md text-slate-600">Cancel</button>
+          <button id="confirmOk" class="px-4 py-2 rounded-md bg-primary text-white">OK</button>
         </div>
       </div>
     </div>
